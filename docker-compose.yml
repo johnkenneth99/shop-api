@@ -9,7 +9,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
     networks:
-      - my-api-network
+      - my-shop-network
     healthcheck:
       test: ["CMD", "mysql", "--user=root", "--password=${MYSQL_ROOT_PASSWORD:-root}", "--execute=SHOW DATABASES;"]
       interval: 5s
@@ -28,12 +28,12 @@ services:
       DB_HOST: db
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
     networks:
-      - my-api-network
+      - my-shop-network
 
 volumes:
   db-data:
 
 networks:
-  my-api-network:
+  my-shop-network:
     driver: bridge
 
