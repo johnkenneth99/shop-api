@@ -4,7 +4,7 @@ class AuthController < ApplicationController
   def signup
     @user = User.create(user_params)
 
-    if user.save
+    if @user.save
       token = JsonWebToken.encode({ user_id: @user.id })
 
       render json: { token: token }, status: :created
