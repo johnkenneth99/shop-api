@@ -1,0 +1,38 @@
+services:
+  db:
+    container_name: shop-db
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - my-api-network
+    healthcheck:
+      test: ["CMD", "mysql", "--user=root", "--password=${MYSQL_ROOT_PASSWORD}", "--execute=SHOW DATABASES;"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+  api:
+    image: johndiamonds/shop-api:1.0
+    container_name: shop-api
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:80"
+    environment:
+      DB_HOST: db
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    networks:
+      - my-api-network
+
+volumes:
+  db-data:
+
+networks:
+  my-api-network:
+    driver: bridge
+
