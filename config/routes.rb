@@ -2,6 +2,10 @@ Rails.application.routes.draw do
   post "/signup", to: "auth#signup"
   post "/login", to: "auth#login"
 
+  get "/orders", to: "orders#index"
+  get "/orders/:id", to: "orders#show"
+  post "/orders", to: "orders#create"
+
   resources :products
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
